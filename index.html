@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Study Timetable Planner - Organize your weekly study schedule with an elegant, easy-to-use interface.">
+    <title>Study Timetable Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                        <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+                        <path d="M10 12h16M10 18h16M10 24h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36">
+                                <stop stop-color="#6C5CE7"/>
+                                <stop offset="1" stop-color="#A855F7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Study Planner</h1>
+                    <p class="subtitle">Organize your week, ace your goals</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="clearAllBtn" class="btn btn-ghost" title="Clear all entries">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Clear All
+                </button>
+                <button id="exportBtn" class="btn btn-accent" title="Export timetable">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Export
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #6C5CE7, #A855F7);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                    <span class="stat-value" id="totalSessions">0</span>
+                    <span class="stat-label">Total Sessions</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #00B894, #55EFC4);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                    <span class="stat-value" id="totalHours">0h</span>
+                    <span class="stat-label">Study Hours</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FDCB6E, #F39C12);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div>
+                    <span class="stat-value" id="totalSubjects">0</span>
+                    <span class="stat-label">Subjects</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #E17055, #FF6B6B);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div>
+                    <span class="stat-value" id="busiestDay">—</span>
+                    <span class="stat-label">Busiest Day</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timetable Grid -->
+        <div class="timetable-wrapper">
+            <div class="timetable-grid" id="timetableGrid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="sessionModal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Study Session</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="sessionForm">
+                <div class="form-group">
+                    <label for="subjectInput">Subject</label>
+                    <input type="text" id="subjectInput" placeholder="e.g. Mathematics" required autocomplete="off" list="subjectSuggestions">
+                    <datalist id="subjectSuggestions"></datalist>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="startTime">Start Time</label>
+                        <input type="time" id="startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endTime">End Time</label>
+                        <input type="time" id="endTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="colorPicker">Color</label>
+                    <div class="color-options" id="colorPicker">
+                        <button type="button" class="color-dot active" data-color="#6C5CE7" style="background:#6C5CE7"></button>
+                        <button type="button" class="color-dot" data-color="#00B894" style="background:#00B894"></button>
+                        <button type="button" class="color-dot" data-color="#FDCB6E" style="background:#FDCB6E"></button>
+                        <button type="button" class="color-dot" data-color="#E17055" style="background:#E17055"></button>
+                        <button type="button" class="color-dot" data-color="#0984E3" style="background:#0984E3"></button>
+                        <button type="button" class="color-dot" data-color="#E84393" style="background:#E84393"></button>
+                        <button type="button" class="color-dot" data-color="#00CEC9" style="background:#00CEC9"></button>
+                        <button type="button" class="color-dot" data-color="#636E72" style="background:#636E72"></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notesInput">Notes (optional)</label>
+                    <textarea id="notesInput" rows="2" placeholder="Chapter 5, practice problems..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" id="deleteSessionBtn" style="display:none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        Delete
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Save Session</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
